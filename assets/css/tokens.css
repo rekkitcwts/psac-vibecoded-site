@@ -1,0 +1,98 @@
+/* Proteger Security Agency Corporation — Design Tokens (Phase 2) */
+/* Palette derived from /assets/img/logo.png (709x702) */
+/* Dominant colors: maroon #701311, gold #FEC214, muted gold #AF9243, cream #ECD183, near-black #140B00 */
+
+/* ---------- Color palette ---------- */
+:root {
+  /* Brand colors from logo */
+  --color-primary: #701311;      /* darkest usable brand color — headers, dark sections */
+  --color-accent: #FEC214;       /* most saturated brand color — buttons, links */
+
+  /* Neutral tints from logo */
+  --color-neutral-dark: #140B00;      /* near-black — body text, dark accents */
+  --color-neutral-mid: #AF9243;       /* muted gold — borders, subtle dividers */
+  --color-neutral-light: #ECD183;     /* pale cream — light section backgrounds */
+
+  /* Derived accent variants */
+  --color-accent-dark: #EAB512;       /* darker accent for hover states */
+  --color-text-on-dark: #D9B45C;      /* light gold text on dark backgrounds */
+  --color-nav-bg: var(--color-primary); /* mobile nav background */
+
+  /* Semantic colors */
+  --color-bg-light: #FFFFFF;
+  --color-bg-light-tint: #FDF6E9;     /* very pale gold tint */
+  --color-bg-dark: #701311;           /* primary used as dark section bg */
+  --color-text-dark: #140B00;         /* near-black text on light bg */
+  --color-text-light: #FFFFFF;        /* white text on dark bg */
+  --color-text-muted: #5C3A10;        /* muted brown for secondary text on light */
+  --color-border: #AF9243;
+  --color-focus: #FEC214;
+}
+
+/* ---------- Dark / light section variants ---------- */
+[data-section-variant="dark"] {
+  --section-bg: var(--color-bg-dark);
+  --section-text: var(--color-text-light);
+  --section-text-muted: #D9B45C;
+  --section-border: rgba(254, 194, 20, 0.3);
+}
+
+[data-section-variant="light"] {
+  --section-bg: var(--color-bg-light-tint);
+  --section-text: var(--color-text-dark);
+  --section-text-muted: var(--color-neutral-mid);
+  --section-border: var(--color-border);
+}
+
+/* ---------- Spacing scale (4px base) ---------- */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+}
+
+/* ---------- Type scale (fluid with clamp, min 16px body) ---------- */
+:root {
+  --type-body: clamp(1rem, 1rem + 0.25vw, 1.125rem);
+  --type-sm: clamp(0.875rem, 0.875rem + 0.1vw, 1rem);
+  --type-lg: clamp(1.125rem, 1.125rem + 0.25vw, 1.375rem);
+  --type-h1: clamp(2rem, 2rem + 1vw, 3rem);
+  --type-h2: clamp(1.5rem, 1.5rem + 0.5vw, 2.25rem);
+  --type-h3: clamp(1.25rem, 1.25rem + 0.25vw, 1.5rem);
+  --type-eyebrow: clamp(0.875rem, 0.875rem + 0.1vw, 1rem);
+}
+
+/* ---------- Border radius, shadow, transition ---------- */
+:root {
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 3px rgba(20, 11, 0, 0.1);
+  --shadow-md: 0 4px 12px rgba(20, 11, 0, 0.1);
+  --shadow-lg: 0 8px 24px rgba(20, 11, 0, 0.15);
+
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0ms;
+    --transition-base: 0ms;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

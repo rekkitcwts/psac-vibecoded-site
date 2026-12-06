@@ -10,9 +10,12 @@ $pageTitle = 'About';
 
 require __DIR__ . '/includes/header.php';
 ?>
-    <section class="about">
-        <h1>About Us</h1>
-        <p>Company history and leadership details are being prepared.</p>
+    <section class="page-hero">
+        <div class="container">
+            <p class="eyebrow">About Us</p>
+            <h1>About Proteger Security Agency Corporation</h1>
+            <p>Company history and leadership details are being prepared.</p>
+        </div>
     </section>
 <?php
 require __DIR__ . '/includes/footer.php';

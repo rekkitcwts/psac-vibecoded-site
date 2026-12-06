@@ -17,8 +17,9 @@ if (!defined('APP_RUNNING')) {
 <body>
     <header class="site-header">
         <div class="header-inner">
-            <a href="<?= e(BASE_URL) ?>/index.php" class="brand" aria-label="<?= e(AGENCY_NAME) ?> home"><?= e(AGENCY_NAME) ?></a>
-            <!-- TODO: replace text brand with uploaded logo at /assets/img/logo.png -->
+            <a href="<?= e(BASE_URL) ?>/index.php" class="brand" aria-label="<?= e(AGENCY_NAME) ?> home">
+    <img src="<?= e(BASE_URL) ?>/assets/img/logo.png" alt="<?= e(AGENCY_NAME) ?> logo" width="200" height="198" loading="lazy">
+</a>
             <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
                 <span class="hamburger"></span>
             </button>
