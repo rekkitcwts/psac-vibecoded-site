@@ -50,6 +50,30 @@ img {
   position: sticky;
   top: 0;
   z-index: 100;
+  height: var(--header-height);
+}
+
+/* Safety net: no image can ever blow out the header */
+.site-header img {
+  max-height: 100%;
+  max-width: 100%;
+}
+
+/* Global overflow prevention */
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Logo: height drives size, width stays auto to preserve aspect ratio */
+.site-logo img {
+  display: block;
+  height: 40px;
+  width: auto;
+  max-width: 160px;
+  object-fit: contain;
 }
 
 .header-inner {
@@ -65,12 +89,6 @@ img {
 .brand {
   display: inline-block;
   padding: var(--space-3) 0;
-}
-
-.brand img {
-  width: auto;
-  height: auto;
-  display: block;
 }
 
 .nav-list {
@@ -117,9 +135,14 @@ img {
   background: transparent;
   border: 1px solid var(--color-neutral-mid);
   border-radius: var(--radius-sm);
-  padding: var(--space-2);
+  padding: var(--space-3);
   cursor: pointer;
   color: var(--color-text-light);
+  min-width: 44px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .nav-toggle:focus-visible {
@@ -518,7 +541,16 @@ button:focus-visible {
 }
 
 /* ---------- Mobile ---------- */
-@media (max-width: 640px) {
+@media (max-width: 768px) {
+  .site-header {
+    height: 60px;
+  }
+
+  .site-logo img {
+    height: 40px;
+    max-width: 140px;
+  }
+
   .nav-toggle {
     display: block;
   }

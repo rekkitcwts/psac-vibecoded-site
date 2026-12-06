@@ -12,13 +12,14 @@ if (!defined('APP_RUNNING')) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($pageTitle ?? AGENCY_NAME) ?> | <?= e(AGENCY_NAME) ?></title>
+    <link rel="stylesheet" href="<?= e(BASE_URL) ?>/assets/css/tokens.css">
     <link rel="stylesheet" href="<?= e(BASE_URL) ?>/assets/css/style.css">
 </head>
 <body>
     <header class="site-header">
         <div class="header-inner">
             <a href="<?= e(BASE_URL) ?>/index.php" class="brand" aria-label="<?= e(AGENCY_NAME) ?> home">
-    <img src="<?= e(BASE_URL) ?>/assets/img/logo.png" alt="<?= e(AGENCY_NAME) ?> logo" width="200" height="198" loading="lazy">
+    <img class="site-logo" src="<?= e(BASE_URL) ?>/assets/img/logo.png" alt="<?= e(AGENCY_NAME) ?> logo" width="709" height="702" loading="lazy">
 </a>
             <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
                 <span class="hamburger"></span>

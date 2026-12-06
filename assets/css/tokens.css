@@ -27,6 +27,9 @@
   --color-text-muted: #5C3A10;        /* muted brown for secondary text on light */
   --color-border: #AF9243;
   --color-focus: #FEC214;
+
+  /* ---------- Layout tokens ---------- */
+  --header-height: 72px;              /* desktop header height */
 }
 
 /* ---------- Dark / light section variants ---------- */
