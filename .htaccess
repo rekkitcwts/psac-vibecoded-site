@@ -1,0 +1,26 @@
+# Proteger Security Agency Corporation — .htaccess (Phase 1)
+
+# Disable directory listings
+Options -Indexes
+
+# Deny direct access to config and includes directories
+<IfModule mod_authz_core.c>
+    <FilesMatch "^(config|includes)/">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+
+# Block access to dotfiles (.git, .env, .htaccess, etc.)
+<IfModule mod_authz_core.c>
+    <FilesMatch "^\.">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+
+# Security headers
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+# TODO (later phase): add Content-Security-Policy once all external
+# resources are known. Currently no external resources are loaded.
